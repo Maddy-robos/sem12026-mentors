@@ -7,35 +7,48 @@ MENTORS = [
         "name": "Ketevan",
         "languages": ["English"],
         "regions": ["India"],
-        "schedule": "Thu 7:00 PM IST",
+        "schedule_by_region": {
+            "India": "Thu 7:00 PM IST",
+        },
         "max_capacity": MAX_CAPACITY,
     },
     {
         "name": "Puja S Raj",
         "languages": ["English"],
         "regions": ["India"],
-        "schedule": "Wed 8:00 PM IST",
+        "schedule_by_region": {
+            "India": "Wed 8:00 PM IST",
+        },
         "max_capacity": MAX_CAPACITY,
     },
     {
         "name": "Prabhav",
         "languages": ["English"],
         "regions": ["India", "UK/Europe/Africa", "Australia/NZ"],
-        "schedule": "Thu 9:30 PM IST",
+        "schedule_by_region": {
+            "India": "Thu 9:30 PM IST",
+            "UK/Europe/Africa": "Thu 5:00 PM BST (Thu 9:30 PM IST)",
+            "Australia/NZ": "Sat 2:00 AM AEST (Fri 4:00 PM IST)",
+        },
         "max_capacity": MAX_CAPACITY,
     },
     {
         "name": "Ishvin",
         "languages": ["English"],
         "regions": ["India"],
-        "schedule": "Wed 8:00 PM IST",
+        "schedule_by_region": {
+            "India": "Wed 8:00 PM IST",
+        },
         "max_capacity": MAX_CAPACITY,
     },
     {
         "name": "Madhavan",
         "languages": ["English"],
         "regions": ["India", "USA/Canada"],
-        "schedule": "Thu 5:00 AM IST / Wed 7:30 PM EST",
+        "schedule_by_region": {
+            "India": "Thu 5:00 AM IST",
+            "USA/Canada": "Wed 7:30 PM EST / 4:30 PM PST (Thu 5:00 AM IST)",
+        },
         "max_capacity": MAX_CAPACITY,
         "tag": "Brahma Muhurtha",
     },
@@ -43,7 +56,12 @@ MENTORS = [
         "name": "Kishore",
         "languages": ["Hindi"],
         "regions": ["India", "USA/Canada"],
-        "schedule": "Thu 5:00 AM IST / Wed evening US",
+        "schedule_by_region": {
+            "India": "Thu 5:00 AM IST",
+            "USA/Canada": "Wed 7:30 PM EST / 4:30 PM PST (Thu 5:00 AM IST)",
+            "UK/Europe/Africa": "Thu 12:30 AM BST (Thu 5:00 AM IST)",
+            "Australia/NZ": "Thu 9:30 AM AEST (Thu 5:00 AM IST)",
+        },
         "max_capacity": MAX_CAPACITY,
         "tag": "Brahma Muhurtha",
     },
@@ -51,21 +69,32 @@ MENTORS = [
         "name": "Chinmay",
         "languages": ["Hindi+Marathi"],
         "regions": ["India", "USA/Canada"],
-        "schedule": "Thu 8:30 PM IST",
+        "schedule_by_region": {
+            "India": "Thu 8:30 PM IST",
+            "USA/Canada": "Thu 11:00 AM EST / 8:00 AM PST (Thu 8:30 PM IST)",
+            "UK/Europe/Africa": "Thu 4:00 PM BST (Thu 8:30 PM IST)",
+            "Australia/NZ": "Fri 1:00 AM AEST (Thu 8:30 PM IST)",
+        },
         "max_capacity": MAX_CAPACITY,
     },
     {
         "name": "Ashish",
         "languages": ["English"],
         "regions": ["UK/Europe/Africa", "USA/Canada"],
-        "schedule": "Thu 8:00 PM BST / 3:00 PM EST",
+        "schedule_by_region": {
+            "UK/Europe/Africa": "Thu 8:00 PM BST",
+            "USA/Canada": "Thu 3:00 PM EST / 12:00 PM PST (Thu 8:00 PM BST)",
+        },
         "max_capacity": MAX_CAPACITY,
     },
     {
         "name": "Tanaya",
         "languages": ["English"],
         "regions": ["Australia/NZ"],
-        "schedule": "Fri 11:00 AM BST / ~8:00 PM AEST",
+        "schedule_by_region": {
+            "UK/Europe/Africa": "Fri 11:00 AM BST",
+            "Australia/NZ": "Fri ~8:00 PM AEST (Fri 11:00 AM BST)",
+        },
         "max_capacity": MAX_CAPACITY,
     },
 ]
@@ -95,6 +124,19 @@ _MENTORS_BY_NAME = {m["name"]: m for m in MENTORS}
 
 
 def get_available_mentors(language: str, region: str) -> list[dict]:
-    """Return list of mentor dicts available for the given language + region."""
+    """Return list of mentor dicts available for the given language + region.
+
+    Each returned dict includes a 'schedule' key with the region-appropriate
+    time string so callers don't need to know about schedule_by_region.
+    """
     names = _MENTOR_MAP.get((language, region), [])
-    return [_MENTORS_BY_NAME[n] for n in names if n in _MENTORS_BY_NAME]
+    results = []
+    for n in names:
+        if n not in _MENTORS_BY_NAME:
+            continue
+        m = dict(_MENTORS_BY_NAME[n])  # shallow copy
+        schedules = m["schedule_by_region"]
+        # Prefer the user's region, fall back to first available entry
+        m["schedule"] = schedules.get(region, next(iter(schedules.values())))
+        results.append(m)
+    return results

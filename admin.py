@@ -79,7 +79,8 @@ st.subheader("Per-Mentor Breakdown")
 for mentor in MENTORS:
     name = mentor["name"]
     current = counts.get(name, 0)
-    with st.expander(f"{name} — {current}/{mentor['max_capacity']} ({mentor['schedule']})"):
+    schedule = next(iter(mentor["schedule_by_region"].values()))
+    with st.expander(f"{name} — {current}/{mentor['max_capacity']} ({schedule})"):
         if not df.empty:
             mentor_df = df[df["mentor_name"] == name]
             if not mentor_df.empty:
