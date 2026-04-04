@@ -84,6 +84,18 @@ def get_all_selections() -> pd.DataFrame:
     return df
 
 
+def delete_selection_by_email(email: str) -> bool:
+    """Delete a selection by email. Returns True if a row was deleted."""
+    conn = _get_conn()
+    cursor = conn.execute(
+        "DELETE FROM selections WHERE email = ?", (email.strip().lower(),)
+    )
+    conn.commit()
+    deleted = cursor.rowcount > 0
+    conn.close()
+    return deleted
+
+
 def get_selection_by_email(email: str) -> dict | None:
     """Look up an existing selection by email."""
     conn = _get_conn()

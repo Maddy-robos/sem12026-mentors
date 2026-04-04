@@ -4,7 +4,7 @@ import os
 
 import streamlit as st
 
-from db import get_all_selections, get_mentor_counts, init_db
+from db import delete_selection_by_email, get_all_selections, get_mentor_counts, init_db
 from mentors import MENTORS
 
 # --- Page Config ---
@@ -92,3 +92,20 @@ for mentor in MENTORS:
                 st.info("No students assigned yet.")
         else:
             st.info("No students assigned yet.")
+
+st.divider()
+
+# --- Delete Erroneous Entries ---
+st.subheader("Delete Entry")
+st.caption("Remove an erroneous selection by email. The student will be able to re-submit.")
+
+delete_email = st.text_input("Email of entry to delete", placeholder="student@example.com")
+if st.button("Delete Entry", type="secondary"):
+    if not delete_email or "@" not in delete_email:
+        st.error("Please enter a valid email address.")
+    else:
+        if delete_selection_by_email(delete_email):
+            st.success(f"Deleted entry for **{delete_email}**. The page will refresh.")
+            st.rerun()
+        else:
+            st.warning(f"No entry found for **{delete_email}**.")
