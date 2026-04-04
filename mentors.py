@@ -27,9 +27,9 @@ MENTORS = [
         "languages": ["English"],
         "regions": ["India", "UK/Europe/Africa", "Australia/NZ"],
         "schedule_by_region": {
-            "India": "Thu 9:30 PM IST",
-            "UK/Europe/Africa": "Thu 5:00 PM BST (Thu 9:30 PM IST)",
-            "Australia/NZ": "Fri 8:30 PM AEST (Fri 4:00 PM IST)",
+            "India": "Sat 4:00 PM IST",
+            "UK/Europe/Africa": "Sat 11:30 AM BST (Sat 4:00 PM IST)",
+            "Australia/NZ": "Sat 8:30 PM AEST (Sat 4:00 PM IST)",
         },
         "max_capacity": 20,
     },
