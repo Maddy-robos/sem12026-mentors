@@ -113,7 +113,7 @@ MENTORS = [
         "languages": ["English"],
         "regions": ["India"],
         "schedule_by_region": {
-            "India": "TBD",
+            "India": "Mon 8:30 PM IST",
         },
         "max_capacity": MAX_CAPACITY,
     },
