@@ -2,7 +2,7 @@
 
 import streamlit as st
 
-from db import delete_selection_by_email, get_mentor_counts, get_selection_by_email, init_db, insert_selection
+from db import get_mentor_counts, get_selection_by_email, init_db, insert_selection
 from mentors import LANGUAGES, REGIONS, get_available_mentors
 
 # --- Page Config ---
@@ -45,46 +45,26 @@ check_email = st.text_input(
     key="check_email",
     placeholder="your.email@example.com",
 )
-editing = False
-existing = None
 if check_email and "@" in check_email:
     existing = get_selection_by_email(check_email)
     if existing:
         st.success(
             f"You've already selected **{existing['mentor_name']}** "
-            f"(Region: {existing['region']}, Language: {existing['language']})."
+            f"(Region: {existing['region']}, Language: {existing['language']}). "
+            "No need to submit again."
         )
-        if st.button("Edit My Selection"):
-            st.session_state["edit_mode"] = True
-
-        if not st.session_state.get("edit_mode"):
-            st.stop()
-        else:
-            editing = True
-            st.info("Make your new selection below. Your previous choice will be replaced on submit.")
+        st.stop()
 
 st.divider()
 
 # --- Step 1: Language & Region ---
 st.subheader("Step 1: Your Details")
 
-# Pre-select language/region if editing
-default_lang = 0
-default_region = 0
-if editing and existing:
-    if existing["language"] in LANGUAGES:
-        default_lang = LANGUAGES.index(existing["language"]) + 1
-    if existing["region"] in REGIONS:
-        default_region = REGIONS.index(existing["region"]) + 1
-
-lang_options = ["-- Select your language --"] + LANGUAGES
-region_options = ["-- Select your region --"] + REGIONS
-
 col1, col2 = st.columns(2)
 with col1:
-    language = st.selectbox("Preferred Language", lang_options, index=default_lang)
+    language = st.selectbox("Preferred Language", ["-- Select your language --"] + LANGUAGES)
 with col2:
-    region = st.selectbox("Your Region", region_options, index=default_region)
+    region = st.selectbox("Your Region", ["-- Select your region --"] + REGIONS)
 
 if language == "-- Select your language --" or region == "-- Select your region --":
     st.info("Please select your language and region above to see available mentors.")
@@ -156,19 +136,13 @@ selected_mentor = st.radio(
 # --- Step 3: Submit ---
 st.subheader("Step 3: Submit")
 
-default_name = existing["full_name"] if editing and existing else ""
-default_email = check_email if editing and check_email else ""
-
-full_name = st.text_input("Full Name", value=default_name, placeholder="Your full name")
-email = st.text_input("Email Address", value=default_email, placeholder="your.email@example.com",
-                       disabled=editing)
+full_name = st.text_input("Full Name", placeholder="Your full name")
+email = st.text_input("Email Address", placeholder="your.email@example.com")
 
 confirm_tz = st.checkbox("I have selected a mentor suitable for my time zone")
 confirm_attend = st.checkbox("I will attend sessions consistently")
 
-button_label = "Update Selection" if editing else "Submit Selection"
-
-if st.button(button_label, type="primary", use_container_width=True):
+if st.button("Submit Selection", type="primary", use_container_width=True):
     # Validation
     if not full_name.strip():
         st.error("Please enter your full name.")
@@ -177,10 +151,6 @@ if st.button(button_label, type="primary", use_container_width=True):
     elif not confirm_tz or not confirm_attend:
         st.error("Please confirm both checkboxes before submitting.")
     else:
-        # If editing, delete old entry first
-        if editing:
-            delete_selection_by_email(email.strip())
-
         # Find mentor capacity
         mentor_data = next(m for m in mentors if m["name"] == selected_mentor)
         result = insert_selection(
@@ -193,17 +163,16 @@ if st.button(button_label, type="primary", use_container_width=True):
         )
 
         if result == "ok":
-            st.session_state["edit_mode"] = False
             st.balloons()
             st.success(
                 f"You've been assigned to **{selected_mentor}**! "
                 f"Session: {mentor_data['schedule']}. See you there!"
             )
         elif result == "duplicate":
-            dup = get_selection_by_email(email)
-            if dup:
+            existing = get_selection_by_email(email)
+            if existing:
                 st.warning(
-                    f"You've already submitted! Your mentor is **{dup['mentor_name']}**."
+                    f"You've already submitted! Your mentor is **{existing['mentor_name']}**."
                 )
             else:
                 st.warning("This email has already been used to submit a selection.")
