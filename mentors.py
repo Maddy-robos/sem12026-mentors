@@ -6,9 +6,10 @@ MENTORS = [
     {
         "name": "Ketevan",
         "languages": ["English"],
-        "regions": ["India"],
+        "regions": ["India", "USA/Canada"],
         "schedule_by_region": {
-            "India": "Thu 7:00 PM IST",
+            "India": "Fri 7:00 PM IST",
+            "USA/Canada": "Fri 9:30 AM EST / 6:30 AM PST (Fri 7:00 PM IST)",
         },
         "max_capacity": MAX_CAPACITY,
     },
@@ -28,9 +29,18 @@ MENTORS = [
         "schedule_by_region": {
             "India": "Thu 9:30 PM IST",
             "UK/Europe/Africa": "Thu 5:00 PM BST (Thu 9:30 PM IST)",
-            "Australia/NZ": "Sat 2:00 AM AEST (Fri 4:00 PM IST)",
+            "Australia/NZ": "Fri 8:30 PM AEST (Fri 4:00 PM IST)",
         },
-        "max_capacity": MAX_CAPACITY,
+        "max_capacity": 20,
+    },
+    {
+        "name": "Prabhav (Hindi+Gujarati)",
+        "languages": ["Hindi+Gujarati"],
+        "regions": ["India"],
+        "schedule_by_region": {
+            "India": "Thu 9:30 PM IST",
+        },
+        "max_capacity": 20,
     },
     {
         "name": "Ishvin",
@@ -55,7 +65,7 @@ MENTORS = [
     {
         "name": "Kishore",
         "languages": ["Hindi"],
-        "regions": ["India", "USA/Canada"],
+        "regions": ["India", "USA/Canada", "UK/Europe/Africa", "Australia/NZ"],
         "schedule_by_region": {
             "India": "Thu 5:00 AM IST",
             "USA/Canada": "Wed 7:30 PM EST / 4:30 PM PST (Thu 5:00 AM IST)",
@@ -90,34 +100,45 @@ MENTORS = [
     {
         "name": "Tanaya",
         "languages": ["English"],
-        "regions": ["Australia/NZ"],
+        "regions": ["India", "UK/Europe/Africa", "Australia/NZ"],
         "schedule_by_region": {
+            "India": "Fri 3:30 PM IST (Fri 11:00 AM BST)",
             "UK/Europe/Africa": "Fri 11:00 AM BST",
             "Australia/NZ": "Fri ~8:00 PM AEST (Fri 11:00 AM BST)",
         },
         "max_capacity": MAX_CAPACITY,
     },
+    {
+        "name": "Ramesh",
+        "languages": ["English"],
+        "regions": ["India"],
+        "schedule_by_region": {
+            "India": "TBD",
+        },
+        "max_capacity": MAX_CAPACITY,
+    },
 ]
 
-LANGUAGES = ["English", "Hindi", "Hindi+Marathi"]
+LANGUAGES = ["English", "Hindi", "Hindi+Gujarati", "Hindi+Marathi"]
 
 REGIONS = ["India", "USA/Canada", "UK/Europe/Africa", "Australia/NZ"]
 
 # Explicit mapping: (language, region) -> list of mentor names
 # These are hand-curated per the requirements document.
 _MENTOR_MAP = {
-    ("English", "India"): ["Ketevan", "Puja S Raj", "Prabhav", "Ishvin", "Madhavan"],
-    ("English", "USA/Canada"): ["Madhavan", "Ashish"],
-    ("English", "UK/Europe/Africa"): ["Ashish", "Prabhav"],
+    ("English", "India"): ["Ketevan", "Puja S Raj", "Prabhav", "Ishvin", "Madhavan", "Tanaya", "Ramesh"],
+    ("English", "USA/Canada"): ["Madhavan", "Ashish", "Ketevan"],
+    ("English", "UK/Europe/Africa"): ["Ashish", "Prabhav", "Tanaya"],
     ("English", "Australia/NZ"): ["Tanaya", "Prabhav"],
     ("Hindi", "India"): ["Kishore"],
     ("Hindi", "USA/Canada"): ["Kishore"],
     ("Hindi", "UK/Europe/Africa"): ["Kishore"],
     ("Hindi", "Australia/NZ"): ["Kishore"],
-    ("Hindi+Marathi", "India"): ["Chinmay", "Kishore"],
-    ("Hindi+Marathi", "USA/Canada"): ["Chinmay", "Kishore"],
-    ("Hindi+Marathi", "UK/Europe/Africa"): ["Chinmay", "Kishore"],
-    ("Hindi+Marathi", "Australia/NZ"): ["Chinmay", "Kishore"],
+    ("Hindi+Gujarati", "India"): ["Prabhav (Hindi+Gujarati)"],
+    ("Hindi+Marathi", "India"): ["Chinmay"],
+    ("Hindi+Marathi", "USA/Canada"): ["Chinmay"],
+    ("Hindi+Marathi", "UK/Europe/Africa"): ["Chinmay"],
+    ("Hindi+Marathi", "Australia/NZ"): ["Chinmay"],
 }
 
 _MENTORS_BY_NAME = {m["name"]: m for m in MENTORS}
