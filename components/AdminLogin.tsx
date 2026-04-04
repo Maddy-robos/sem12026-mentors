@@ -16,14 +16,18 @@ export default function AdminLogin({ onLogin }: Props) {
     setError("");
     setLoading(true);
 
-    const res = await fetch("/api/selections", {
-      headers: { "x-admin-password": password },
+    const res = await fetch("/api/admin-auth", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ password }),
     });
 
     if (res.ok) {
       onLogin(password);
-    } else {
+    } else if (res.status === 401) {
       setError("Invalid password.");
+    } else {
+      setError("Server error. Please try again.");
     }
     setLoading(false);
   }

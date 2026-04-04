@@ -20,6 +20,7 @@ interface Props {
 export default function AdminDashboard({ password }: Props) {
   const [selections, setSelections] = useState<Selection[]>([]);
   const [loading, setLoading] = useState(true);
+  const [fetchError, setFetchError] = useState("");
   const [deleteEmail, setDeleteEmail] = useState("");
   const [deleteMsg, setDeleteMsg] = useState("");
 
@@ -30,6 +31,9 @@ export default function AdminDashboard({ password }: Props) {
     const res = await fetch("/api/selections", { headers });
     if (res.ok) {
       setSelections(await res.json());
+      setFetchError("");
+    } else {
+      setFetchError("Failed to load data. Check Supabase configuration.");
     }
     setLoading(false);
   }
@@ -80,6 +84,15 @@ export default function AdminDashboard({ password }: Props) {
 
   if (loading) {
     return <p className="text-center py-8 text-gray-500">Loading dashboard...</p>;
+  }
+
+  if (fetchError) {
+    return (
+      <div className="max-w-md mx-auto mt-12 p-4 bg-red-50 border border-red-200 rounded-lg text-sm text-red-700">
+        <p className="font-medium">Error</p>
+        <p>{fetchError}</p>
+      </div>
+    );
   }
 
   return (
