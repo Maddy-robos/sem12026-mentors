@@ -61,11 +61,11 @@ st.subheader("Step 1: Your Details")
 
 col1, col2 = st.columns(2)
 with col1:
-    language = st.selectbox("Preferred Language", LANGUAGES, index=None, placeholder="Choose your language...")
+    language = st.selectbox("Preferred Language", ["-- Select your language --"] + LANGUAGES)
 with col2:
-    region = st.selectbox("Your Region", REGIONS, index=None, placeholder="Choose your region...")
+    region = st.selectbox("Your Region", ["-- Select your region --"] + REGIONS)
 
-if not language or not region:
+if language == "-- Select your language --" or region == "-- Select your region --":
     st.info("Please select your language and region above to see available mentors.")
     st.stop()
 
