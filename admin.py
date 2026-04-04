@@ -1,7 +1,5 @@
 """Admin Dashboard — Password-gated view of mentor allocations."""
 
-import os
-
 import streamlit as st
 
 from db import delete_selection_by_email, get_all_selections, get_mentor_counts, init_db
@@ -17,7 +15,7 @@ st.set_page_config(
 init_db()
 
 # --- Password Gate ---
-ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "sem12026admin")
+ADMIN_PASSWORD = st.secrets.get("app", {}).get("admin_password", "sem12026admin")
 
 if "admin_authenticated" not in st.session_state:
     st.session_state.admin_authenticated = False
