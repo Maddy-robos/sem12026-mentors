@@ -45,9 +45,10 @@ MENTORS = [
     {
         "name": "Ishvin",
         "languages": ["English"],
-        "regions": ["India"],
+        "regions": ["India", "UK/Europe/Africa"],
         "schedule_by_region": {
             "India": "Wed 8:00 PM IST",
+            "UK/Europe/Africa": "Wed 3:30 PM BST (Wed 8:00 PM IST)",
         },
         "max_capacity": MAX_CAPACITY,
     },
@@ -128,7 +129,7 @@ REGIONS = ["India", "USA/Canada", "UK/Europe/Africa", "Australia/NZ"]
 _MENTOR_MAP = {
     ("English", "India"): ["Ketevan", "Puja S Raj", "Prabhav", "Ishvin", "Madhavan", "Tanaya", "Ramesh"],
     ("English", "USA/Canada"): ["Madhavan", "Ashish", "Ketevan"],
-    ("English", "UK/Europe/Africa"): ["Ashish", "Prabhav", "Tanaya"],
+    ("English", "UK/Europe/Africa"): ["Ashish", "Prabhav", "Tanaya", "Ishvin"],
     ("English", "Australia/NZ"): ["Tanaya", "Prabhav"],
     ("Hindi", "India"): ["Kishore"],
     ("Hindi", "USA/Canada"): ["Kishore"],

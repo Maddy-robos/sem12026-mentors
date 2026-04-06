@@ -58,9 +58,10 @@ export const MENTORS: Mentor[] = [
   {
     name: "Ishvin",
     languages: ["English"],
-    regions: ["India"],
+    regions: ["India", "UK/Europe/Africa"],
     scheduleByRegion: {
       India: "Wed 8:00 PM IST",
+      "UK/Europe/Africa": "Wed 3:30 PM BST (Wed 8:00 PM IST)",
     },
     maxCapacity: MAX_CAPACITY,
   },
@@ -136,7 +137,7 @@ export const MENTORS: Mentor[] = [
 const MENTOR_MAP: Record<string, string[]> = {
   "English|India": ["Ketevan", "Puja S Raj", "Prabhav", "Ishvin", "Madhavan", "Tanaya", "Ramesh"],
   "English|USA/Canada": ["Madhavan", "Ashish", "Ketevan"],
-  "English|UK/Europe/Africa": ["Ashish", "Prabhav", "Tanaya"],
+  "English|UK/Europe/Africa": ["Ashish", "Prabhav", "Tanaya", "Ishvin"],
   "English|Australia/NZ": ["Tanaya", "Prabhav"],
   "Hindi|India": ["Kishore"],
   "Hindi|USA/Canada": ["Kishore"],
